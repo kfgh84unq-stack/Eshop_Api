@@ -10,10 +10,10 @@ namespace Shop.Application.Users.Edit
     internal class EditUserCmmandHandler : IBaseCommandHandler<EditUserCmmand>
     {
         private readonly IUserRepository _repository;
-        private readonly IDomainUserService _userService;
+        private readonly IUserDomainService _userService;
         private readonly IFileService _fileService;
 
-        public EditUserCmmandHandler(IUserRepository repository, IDomainUserService userService, IFileService fileService)
+        public EditUserCmmandHandler(IUserRepository repository, IUserDomainService userService, IFileService fileService)
         {
             _repository = repository;
             _userService = userService;

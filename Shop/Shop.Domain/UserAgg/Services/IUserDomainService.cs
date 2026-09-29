@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Shop.Domain.UserAgg.Services
 {
-    public interface IDomainUserService
+    public interface IUserDomainService
     {
         bool IsEmailExist(string email);
         bool IsPhoneNamberExist(string phone);

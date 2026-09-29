@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF.CategoryAgg
+namespace Shop.Infrastructur.Persistent.EF.CategoryAgg
 {
     internal class CategoryRepository : BaseRepository<Category>, ICategoryRepository
     {

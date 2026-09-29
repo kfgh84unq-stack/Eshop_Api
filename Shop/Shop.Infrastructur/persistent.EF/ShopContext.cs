@@ -11,7 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF;
+namespace Shop.Infrastructur.Persistent.EF;
 
 public class ShopContext : DbContext
 {

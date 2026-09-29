@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shop.Domain.UserAgg;
 
-namespace Shop.Infrastructur.persistent.EF.UserAgg
+namespace Shop.Infrastructur.Persistent.EF.UserAgg
 {
     internal class UserConfiguration : IEntityTypeConfiguration<User>
     {

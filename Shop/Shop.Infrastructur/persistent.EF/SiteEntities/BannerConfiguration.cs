@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF.SiteEntities
+namespace Shop.Infrastructur.Persistent.EF.SiteEntities
 {
     internal class BannerConfiguration : IEntityTypeConfiguration<Banner>
     {

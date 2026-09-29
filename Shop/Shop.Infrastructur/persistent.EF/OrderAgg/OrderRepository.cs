@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF.OrderAgg
+namespace Shop.Infrastructur.Persistent.EF.OrderAgg
 {
     internal class OrderRepository : BaseRepository<Order>, IOrdreRepository
     {
@@ -17,7 +17,7 @@ namespace Shop.Infrastructur.persistent.EF.OrderAgg
         public async Task<Order?> GetCurrentOrder(long userId)
         {
             return await Context.Orders.AsTracking().FirstOrDefaultAsync(f=> f.UserId == userId
-            && f.Status == OrderStatus.Pennding);
+            && f.Status == OrderStatus.Pending);
         }
     }
 }

@@ -43,7 +43,7 @@ namespace Shop.Domain.OrderAgg
             if (Count - count < 0)
                 return;
 
-            Count += count;
+            Count -= count;
         }
         public void GuardPrice(int price)
         {

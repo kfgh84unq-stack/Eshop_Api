@@ -2,7 +2,7 @@
 {
     public enum OrderStatus
     {
-        Pennding,
+        Pending,
         Shipping,
         Finally,
         Rejected

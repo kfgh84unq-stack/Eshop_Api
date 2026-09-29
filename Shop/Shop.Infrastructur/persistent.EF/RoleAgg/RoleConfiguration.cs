@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF.RoleAgg
+namespace Shop.Infrastructur.Persistent.EF.RoleAgg
 {
     public class RoleConfiguration : IEntityTypeConfiguration<Role>
     {

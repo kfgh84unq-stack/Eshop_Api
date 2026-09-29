@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF.ProductAgg
+namespace Shop.Infrastructur.Persistent.EF.ProductAgg
 {
     public class ProductConfiguration : IEntityTypeConfiguration<Product>
     {

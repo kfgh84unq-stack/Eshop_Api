@@ -20,7 +20,8 @@ namespace Shop.Application.Odres.CheckoutOrder
                 return OperationResult.NotFound();
 
             var newAddress = new OrderAddress(request.Name, request.Family,
-                request.PhoneNumber, request.City, request.Shire, request.PostalCode, request.PostalAddress, request.NationalCode);
+                              request.PhoneNumber, request.City, request.Shire,
+                              request.PostalCode, request.PostalAddress, request.NationalCode);
 
             currentOrder.CheckOut(newAddress);
             await _repository.Save();

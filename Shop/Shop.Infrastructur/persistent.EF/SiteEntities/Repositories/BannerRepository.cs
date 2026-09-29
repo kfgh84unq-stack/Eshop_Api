@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF.SiteEntities.Repositories
+namespace Shop.Infrastructur.Persistent.EF.SiteEntities.Repositories
 {
     internal class BannerRepository : BaseRepository<Banner>, IBannerRepository
     {

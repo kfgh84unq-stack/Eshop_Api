@@ -9,9 +9,9 @@ namespace Shop.Application.Users.Create
     internal class CreateUserCommandHandler : IBaseCommandHandler<CreateUserCommand>
     {
         private readonly IUserRepository _repository;
-        private readonly IDomainUserService _userService;
+        private readonly IUserDomainService _userService;
 
-        public CreateUserCommandHandler(IUserRepository repository, IDomainUserService userService)
+        public CreateUserCommandHandler(IUserRepository repository, IUserDomainService userService)
         {
             _repository = repository;
             _userService = userService;

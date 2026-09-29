@@ -9,7 +9,7 @@ namespace Shop.Domain.UserAgg
     public class User:AggregateRoot
     {
         public User(string name, string family, string phoneNamber, string email, string password, 
-            Gender gender,IDomainUserService domainUser)
+            Gender gender,IUserDomainService domainUser)
         {
             Guard(phoneNamber, email, domainUser);
             Name = name;
@@ -32,7 +32,7 @@ namespace Shop.Domain.UserAgg
         public List<UserRole> Roles { get; private set; }
         public List<Wallet> Wallets { get; private set; }
         public void Edit(string name, string family, string phoneNamber, string email, Gender gender
-            ,IDomainUserService domainUser)
+            ,IUserDomainService domainUser)
         {
             Guard(phoneNamber, email, domainUser);
             Name = name;
@@ -47,7 +47,7 @@ namespace Shop.Domain.UserAgg
             Avatar = avatar;
         }
         public static User RegisterUser(string phoneNamber, string password
-            , IDomainUserService domainUser)
+            , IUserDomainService domainUser)
         {
             return new User("","",phoneNamber,null, password, Gender.None, domainUser);
         }
@@ -84,7 +84,7 @@ namespace Shop.Domain.UserAgg
            Roles.Clear();
            Roles.AddRange(roles);
         }
-        private void Guard(string phoneNumber,string email,IDomainUserService domainUser)
+        private void Guard(string phoneNumber,string email,IUserDomainService domainUser)
         {
             NullOrEmptyDomainDataException.CheckString(phoneNumber, nameof(phoneNumber));
             NullOrEmptyDomainDataException.CheckString(email, nameof(email));

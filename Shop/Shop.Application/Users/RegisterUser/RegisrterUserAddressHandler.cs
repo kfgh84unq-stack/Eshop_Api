@@ -8,8 +8,8 @@ namespace Shop.Application.Users.RegisterUser
     internal class RegisrterUserAddressHandler : IBaseCommandHandler<RegisrterUserAddress>
     {
         private readonly IUserRepository _repository;
-        private readonly IDomainUserService _userService;
-        public RegisrterUserAddressHandler(IUserRepository repository, IDomainUserService userService)
+        private readonly IUserDomainService _userService;
+        public RegisrterUserAddressHandler(IUserRepository repository, IUserDomainService userService)
         {
             _repository = repository;
             _userService = userService;

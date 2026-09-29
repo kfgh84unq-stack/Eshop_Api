@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Shop.Domain.CategoryAgg;
 using Shop.Domain.OrderAgg.Repository;
 using Shop.Domain.ProductAgg.Repository;
@@ -6,19 +7,21 @@ using Shop.Domain.RoleAgg.Repository;
 using Shop.Domain.SellerAgg;
 using Shop.Domain.SiteEntities.Repositories;
 using Shop.Domain.UserAgg.Repository;
-using Shop.Infrastructur.persistent.EF.CategoryAgg;
-using Shop.Infrastructur.persistent.EF.OrderAgg;
-using Shop.Infrastructur.persistent.EF.ProductAgg;
-using Shop.Infrastructur.persistent.EF.RoleAgg;
-using Shop.Infrastructur.persistent.EF.SellerAgg;
-using Shop.Infrastructur.persistent.EF.SiteEntities.Repositories;
-using Shop.Infrastructur.persistent.EF.UserAgg;
+using Shop.Infrastructur.Persistent.Dapper;
+using Shop.Infrastructur.Persistent.EF;
+using Shop.Infrastructur.Persistent.EF.CategoryAgg;
+using Shop.Infrastructur.Persistent.EF.OrderAgg;
+using Shop.Infrastructur.Persistent.EF.ProductAgg;
+using Shop.Infrastructur.Persistent.EF.RoleAgg;
+using Shop.Infrastructur.Persistent.EF.SellerAgg;
+using Shop.Infrastructur.Persistent.EF.SiteEntities.Repositories;
+using Shop.Infrastructur.Persistent.EF.UserAgg;
 
 namespace Shop.Infrastructur
 {
-    public class InfrastructureBootstrapper
+    public static class InfrastructureBootstrapper
     {
-        public static void Init(IServiceCollection services)
+        public static void Init(this IServiceCollection services, string connectionString)
         {
             services.AddTransient<ICategoryRepository, CategoryRepository>();
             services.AddTransient<IOrdreRepository, OrderRepository>();
@@ -28,6 +31,12 @@ namespace Shop.Infrastructur
             services.AddTransient<IBannerRepository, BannerRepository>();
             services.AddTransient<ISliderRepository, SliderRepository>();
             services.AddTransient<IUserRepository, UserRepository>();
+
+            services.AddTransient(_ => new DapperContext(connectionString));
+            services.AddDbContext<ShopContext>(option =>
+            {
+                option.UseSqlServer(connectionString);
+            });
         }
     }
 }

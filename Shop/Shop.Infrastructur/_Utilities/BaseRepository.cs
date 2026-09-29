@@ -1,7 +1,7 @@
 ﻿using Common.Domain;
 using Common.Domain.Repository;
 using Microsoft.EntityFrameworkCore;
-using Shop.Infrastructur.persistent.EF;
+using Shop.Infrastructur.Persistent.EF;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;

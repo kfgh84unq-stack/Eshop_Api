@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shop.Infrastructur.persistent.EF.UserAgg
+namespace Shop.Infrastructur.Persistent.EF.UserAgg
 {
     internal class UserRepository : BaseRepository<User>, IUserRepository
     {

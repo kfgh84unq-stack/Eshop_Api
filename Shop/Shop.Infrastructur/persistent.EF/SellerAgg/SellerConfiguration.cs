@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shop.Domain.SellerAgg;
 
-namespace Shop.Infrastructur.persistent.EF.SellerAgg
+namespace Shop.Infrastructur.Persistent.EF.SellerAgg
 {
     internal class SellerConfiguration : IEntityTypeConfiguration<Seller>
     {
