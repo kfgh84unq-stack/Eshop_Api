@@ -29,7 +29,7 @@ namespace Shop.Domain.ProductAgg
             Description = description;
             CategoryId = categoryId;
             SubCategoryId = subCategoryId;
-            SecandarySubCategoryId = secandarySubCategoryId;
+            SecondarySubCategoryId = secandarySubCategoryId;
             Slug = slug;
             SeoData = seoData;
         }
@@ -39,7 +39,7 @@ namespace Shop.Domain.ProductAgg
         public string Description { get; private set; }
         public long CategoryId { get; private set; }
         public long SubCategoryId { get; private set; }
-        public long SecandarySubCategoryId { get; private set; }
+        public long? SecondarySubCategoryId { get; private set; }
         public string Slug { get; private set; }
         public SeoData SeoData { get; private set; }
         public List<ProductImage> Images { get; private set; }
@@ -53,7 +53,7 @@ namespace Shop.Domain.ProductAgg
             Description = description;
             CategoryId = categoryId;
             SubCategoryId = subCategoryId;
-            SecandarySubCategoryId = secandarySubCategoryId;
+            SecondarySubCategoryId = secandarySubCategoryId;
             Slug = slug;
         }
         public void SetProductImage(string imageName)

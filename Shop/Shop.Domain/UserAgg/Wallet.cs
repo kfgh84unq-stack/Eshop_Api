@@ -14,12 +14,12 @@ namespace Shop.Domain.UserAgg
         public DateTime? FinallyDate { get; private set; }
         public WalletType Type { get; private set; }
 
-        public Wallet(int price, string discription, bool isFinally, WalletType type)
+        public Wallet(int price, string description, bool isFinally, WalletType type)
         {
             if (price < 500)
                 throw new InvalidDomainDataException();
             Price = price;
-            Description = discription;
+            Description = description;
             IsFinally = isFinally;
             Type = type;
             if (isFinally)

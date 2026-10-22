@@ -53,8 +53,13 @@ namespace Shop.Infrastructur.Persistent.EF.UserAgg
                 option.Property(b => b.Family)
                     .IsRequired().HasMaxLength(50);
 
-                option.Property(b => b.PhoneNumber)
-                    .IsRequired().HasMaxLength(12);
+                option.OwnsOne(c => c.PhoneNumber, config =>
+                {
+                    config.Property(b => b.Value)
+                    .HasColumnName("PhoneNumber")
+                    .IsRequired()
+                    .HasMaxLength(11);
+                });
 
                 option.Property(b => b.NationalCode)
                     .IsRequired().HasMaxLength(10);

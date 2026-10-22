@@ -6,6 +6,10 @@ namespace Shop.Domain.UserAgg
 {
     public class UserAddress : BaseEntity
     {
+        private UserAddress()
+        {
+            
+        }
         public UserAddress( string name, string family, PhoneNamber phoneNumber, string city, string shire,
             string postalCode, string postalAddress, string nationalCode)
         {

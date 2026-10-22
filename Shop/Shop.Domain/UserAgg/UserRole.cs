@@ -4,7 +4,7 @@ namespace Shop.Domain.UserAgg
 {
     public class UserRole : BaseEntity
     {
-        public UserRole( int roleId)
+        public UserRole( long roleId)
         {
             RoleId = roleId;
         }

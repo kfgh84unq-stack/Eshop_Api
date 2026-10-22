@@ -34,12 +34,12 @@ public static class OrderMapper
     {
        using var connection = dapperContext.CreateConnection();
 
-        var sql = @$"SELECT s.ShopName , o.OrderId , o.InventoryID ,o.Coun, o.Price,
-                  p.Title as [Product.Title] , p.ImageName as [Product.ImageName] , p.Slug as [Product.Slug]
+        var sql = @$"SELECT s.ShopName , o.OrderId , o.InventoryID ,o.Count, o.Price,
+                  p.Title as ProductTitle , p.ImageName as ProductImageName , p.Slug as ProductSlug
                   FROM {dapperContext.OrderItems} o 
                   Inner Join {dapperContext.Inventories} i on o.InventoryId = i.id
                   Inner Join {dapperContext.Product} p on i.ProductId = p.id
-                  Inner Join {dapperContext.Seller} s on s.SellerId = s.id
+                  Inner Join {dapperContext.Seller} s on i.SellerId = s.id
                   where o.OrderId =@orderId";
 
         var result = await connection.QueryAsync<OrderItemDto>(sql, new {orderId = orderDto.Id});

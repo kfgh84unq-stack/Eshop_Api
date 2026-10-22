@@ -15,8 +15,8 @@ namespace Shop.Domain.ProductAgg
         }
 
         public long ProductId { get; internal set; }
-        public string Key { get; internal set; }
-        public string Value { get; internal set; }
+        public string Key { get; private set; }
+        public string Value { get; private set; }
 
     }
 }

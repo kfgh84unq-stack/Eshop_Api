@@ -47,7 +47,7 @@ namespace Shop.Domain.OrderAgg
         }
         public void GuardPrice(int price)
         {
-            if (Price < 1)
+            if (price < 1)
                 throw new InvalidDomainDataException("مبلغ کالا نامعتبر است.");
         }
         public void GuardCount(int count)

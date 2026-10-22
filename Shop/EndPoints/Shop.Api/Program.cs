@@ -1,4 +1,6 @@
 using Common.Application;
+using Common.Application.FileUtil.Interfaces;
+using Common.Application.FileUtil.Services;
 using Shop.Config;
 
 
@@ -13,6 +15,7 @@ builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.RegisterShopDependency(connectionString);
 CommonBootstrapper.Init(builder.Services);
+builder.Services.AddTransient<IFileService, FileService>();
 
 var app = builder.Build();
 
