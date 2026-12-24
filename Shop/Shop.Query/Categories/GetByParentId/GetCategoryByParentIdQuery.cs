@@ -26,6 +26,7 @@ List<ChildCategoryDto>>
     public async Task<List<ChildCategoryDto>> Handle(GetCategoryByParentIdQuery request, CancellationToken cancellationToken)
     {
          var result = await _shopContext.Categories.Where(r => r.ParentId == request.parentId)
+            .Include(d => d.Childs)
             .ToListAsync(cancellationToken);
 
         return result.MapChildern();

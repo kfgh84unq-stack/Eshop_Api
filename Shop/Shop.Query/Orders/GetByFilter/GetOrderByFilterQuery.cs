@@ -53,6 +53,7 @@ internal class GetOrderByFilterQueryHandler : IQueryHandler<GetOrderByFilterQuer
                   .ToListAsync(),
             FilterParams = @params
         };
+
         model.GeneratePaging(result, @params.take, @params.PageId);
         return model;
     }

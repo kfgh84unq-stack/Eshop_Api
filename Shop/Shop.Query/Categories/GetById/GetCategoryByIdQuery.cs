@@ -20,8 +20,11 @@ internal class GetCategoryByIdQueryHandler : IQueryHandler<GetCategoryByIdQuery,
 
     public async Task<CategoryDto> Handle(GetCategoryByIdQuery request, CancellationToken cancellationToken)
     {
-        var model = await _shopContext.Categories.FirstOrDefaultAsync(f => f.Id == request.CategoryId
-        , cancellationToken);
+        var model = await _shopContext.Categories.
+            Include(d => d.Childs)
+            .ThenInclude(d => d.Childs)
+            .FirstOrDefaultAsync(f => f.Id == request.CategoryId
+        ,cancellationToken);
 
         return model.Map();
     }

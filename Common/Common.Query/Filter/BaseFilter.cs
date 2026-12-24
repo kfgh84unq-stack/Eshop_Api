@@ -24,7 +24,7 @@ public class BaseFilter
         StartPage = (currentPage - 4 <= 0) ? 1 : currentPage - 4;
     }
 }
-public class BaseFilterParams
+public class  BaseFilterParams
 {
     public int PageId {  get;  set; } = 1;
     public int take { get; set; } = 10;

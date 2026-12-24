@@ -1,8 +1,10 @@
-﻿using MediatR;
+﻿using FluentValidation;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application._Utilities;
 using Shop.Application.Categories;
 using Shop.Application.Products;
+using Shop.Application.Roles.Create;
 using Shop.Application.Sellers;
 using Shop.Application.Users;
 using Shop.Domain.CategoryAgg.Services;
@@ -10,10 +12,9 @@ using Shop.Domain.ProductAgg.Services;
 using Shop.Domain.SellerAgg.Services;
 using Shop.Domain.UserAgg.Services;
 using Shop.Infrastructur;
+using Shop.Presentation.Facade;
 using Shop.Query.Categories.GetById;
 using System.Collections;
-using FluentValidation;
-using Shop.Application.Roles.Create;
 
 namespace Shop.Config
 {
@@ -22,7 +23,7 @@ namespace Shop.Config
         public static void RegisterShopDependency(this IServiceCollection services, string connectionString)
         {
             InfrastructureBootstrapper.Init(services, connectionString);
-
+            services.InitFacadeDependency();
 
             services.AddMediatR(c =>
             {

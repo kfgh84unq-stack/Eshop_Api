@@ -41,7 +41,7 @@ namespace Shop.Domain.OrderAgg
             }
 
         }
-        public int ItemCount=>Items.Count;
+        public int ItemCount =>  Items.Count;
         public void AddItem(OrderItem item)
         {
             ChangeOrderGuard(); 
